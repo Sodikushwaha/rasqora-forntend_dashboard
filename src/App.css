@@ -3,19 +3,34 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+}
+
 body {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
+  overflow-x: hidden;
   /* font-family: "Roboto", sans-serif; */
   font-family: "carrois Gothic sc" , sans-serif ;
 }
 
 .navbarSection {
   border: 1px solid gray;
-  height: 80px;
+  min-height: 80px;
   display: flex;
-  justify-content:space-between;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
   /* background-color: rgb(54, 52, 180); */
   background-color: #F46036;
   align-items: center;
@@ -29,9 +44,15 @@ body {
  background-color: #2E294E;
  color: white;
   width: 250px;
+  flex: 0 0 250px;
   height: calc(100vh - 80px);
  padding-top: 10px;
 
+}
+
+.sidebarSection ul {
+  margin: 0;
+  padding: 0 16px;
 }
 
 .sidebarSection ul li {
@@ -44,6 +65,8 @@ body {
 
 .collectionSection {
   display: flex;
+  min-width: 0;
+  align-items: stretch;
 }
 
 .welcomeSection {
@@ -101,7 +124,8 @@ body {
 }
 .authForm{
   width: 100%;
-  max-width: 50%;
+  max-width: 560px;
+  padding: 24px 20px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -112,13 +136,13 @@ body {
 
 .authForm input {
   width: 100%;
-  max-width: 55%;
-  height: 1.4rem;
+  max-width: 100%;
+  min-height: 40px;
 
 }
 .authForm label{
   width: 100%;
-  max-width: 55%;
+  max-width: 100%;
   font-weight: 400;
 }
 
@@ -149,7 +173,8 @@ body {
 
 .tableForm{
   width: 100%;
-  max-width: 50%;
+  max-width: 720px;
+  padding: 24px 20px;
   margin-top: -100px;
   display: flex;
   flex-direction: column;
@@ -202,18 +227,20 @@ body {
 width: 100%;
 max-width: 50%;
 display: flex;
-justify-content: center;
+justify-content: flex-start;
 align-items: center;
+gap: 8px;
 
 }
 
 .checkboxContainer label{
-width: 100%;
+width: auto;
 font-size: small;
 }
 
 .checkboxContainer input{
-margin-left: -180px;
+margin: 0;
+flex: 0 0 auto;
 }
 
 .regBoxContainer label {
@@ -446,4 +473,157 @@ table.product tbody tr:last-child td {
 .btnSubmit button:hover {
   background-color: darkblue;
   color: white;
+}
+
+@media (max-width: 900px) {
+  .sidebarSection {
+    width: 210px;
+    flex-basis: 210px;
+  }
+
+  .tableForm {
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbarSection {
+    min-height: 72px;
+    justify-content: space-between;
+    padding: 12px 16px;
+    font-size: 16px;
+  }
+
+  .navbarSection .company:nth-child(2) {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .collectionSection {
+    flex-direction: column;
+  }
+
+  .sidebarSection {
+    width: 100%;
+    height: auto;
+    flex: 0 0 auto;
+    padding: 0;
+  }
+
+  .sidebarSection ul {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 12px;
+    scrollbar-width: thin;
+  }
+
+  .sidebarSection ul li {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+
+  .welcomeSection {
+    min-height: calc(100vh - 130px);
+  }
+
+  .welcomeMessage {
+    right: 4%;
+    bottom: 5%;
+    left: 4%;
+    padding: 1.25rem 1rem;
+  }
+
+  .authForm,
+  .tableForm {
+    width: calc(100% - 32px);
+    max-width: 620px;
+    padding: 22px 18px;
+  }
+
+  .firmSection {
+    padding: 16px;
+  }
+
+  .tableForm input,
+  .tableForm label {
+    max-width: 100%;
+  }
+
+  .inputsContainer {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .checkboxContainer {
+    max-width: 100%;
+  }
+
+  table.product {
+    display: block;
+    width: 100%;
+    min-width: 650px;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbarSection {
+    gap: 8px 12px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .navbarSection h4 {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .sidebarSection ul {
+    gap: 4px;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .sidebarSection ul li {
+    padding: 9px 10px;
+    font-size: 14px;
+  }
+
+  .authForm,
+  .tableForm {
+    width: calc(100% - 24px);
+    padding: 18px 14px;
+  }
+
+  .checkInp {
+    max-width: 100%;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .checkInp label {
+    width: 100%;
+  }
+
+  .inputsContainer {
+    max-width: 100%;
+  }
+
+  .errorSection {
+    padding: 16px;
+    text-align: center;
+  }
+
+  .errorSection h1 {
+    font-size: clamp(2.5rem, 14vw, 4rem);
+  }
+
+  .btnSubmit button {
+    max-width: 100%;
+    padding: 10px 22px;
+  }
 }
