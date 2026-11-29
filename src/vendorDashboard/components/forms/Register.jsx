@@ -22,7 +22,6 @@ const response = await fetch (`${API_URL}/vendors/register`,
   })
   const data = await response.json()
   if(response.ok){
-    console.log(data);
     setUsername("");
     setEmail("");
     setPassword("");

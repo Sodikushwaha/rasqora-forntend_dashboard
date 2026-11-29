@@ -22,8 +22,6 @@ export const Login = ({ showWelcomeHandler }) => {
 
       const data = await response.json();
 
-      console.log("Login response:", data);
-
       if (!response.ok) {
         throw new Error(data?.message || "Login failed");
       }
@@ -58,8 +56,6 @@ export const Login = ({ showWelcomeHandler }) => {
       );
 
       const vendorData = await vendorResponse.json();
-
-      console.log("Vendor details response:", vendorData);
 
       if (!vendorResponse.ok) {
         throw new Error(

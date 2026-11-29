@@ -79,8 +79,6 @@ const AddFirm = () => {
 
       const data = await response.json();
 
-      console.log("Add Firm Response:", data);
-
       if (!response.ok) {
         if (
           data.message?.toLowerCase().includes("only one firm") ||
@@ -97,7 +95,7 @@ const AddFirm = () => {
       const firmId = data.firmId || data.firm?._id;
 
       if (!firmId) {
-        console.error("Firm ID missing from backend response:", data);
+        console.error("Firm ID missing from backend response.");
 
         alert(
           "Firm response mil gaya, lekin Firm ID nahi mili. Console check karo."
@@ -109,9 +107,6 @@ const AddFirm = () => {
       localStorage.setItem("firmId", String(firmId));
       localStorage.setItem("firmName", firmName);
       setFirmId(String(firmId));
-
-      console.log("Saved Firm ID:", localStorage.getItem("firmId"));
-      console.log("Saved Firm Name:", localStorage.getItem("firmName"));
 
       alert(data.message || "Firm added successfully!");
 
