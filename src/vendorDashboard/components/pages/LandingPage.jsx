@@ -7,6 +7,8 @@ import Addfirm from "../forms/Addfirm";
 import AddProduct from "../forms/AddProduct";
 import Welcome from "../Welcome";
 import AllProducts from "../AllProduct";
+import UserProfile from "../UserProfile";
+import RestaurantDetails from "../RestaurantDetails";
 
 
 function LandingPage() {
@@ -18,6 +20,8 @@ function LandingPage() {
     () => Boolean(localStorage.getItem("loginToken"))
   );
   const [showAllProduct, setShowAllProduct] = useState(false);
+  const [showUsers, setShowUsers] = useState(false);
+  const [showRestaurant, setShowRestaurant] = useState(false);
   const [showLogOut, setShowLogOut] = useState(
     () => Boolean(localStorage.getItem("loginToken"))
   );
@@ -35,6 +39,8 @@ function LandingPage() {
     setShowLogOut(false);
     setShowWelcome(false);
     setShowFirmTitle(true);
+    setShowUsers(false);
+    setShowRestaurant(false);
   };
 
   const showLoginHandler = () => {
@@ -44,6 +50,8 @@ function LandingPage() {
     setShowProduct(false);
     setShowWelcome(false);
     setShowAllProduct(false);
+    setShowUsers(false);
+    setShowRestaurant(false);
     
   };
 
@@ -54,6 +62,8 @@ function LandingPage() {
     setShowProduct(false);
     setShowWelcome(false);
     setShowAllProduct(false);
+    setShowUsers(false);
+    setShowRestaurant(false);
   };
   const showFirmHandler = () => {
     if (showLogOut) {
@@ -63,6 +73,8 @@ function LandingPage() {
       setShowProduct(false);
       setShowWelcome(false);
       setShowAllProduct(false);
+      setShowUsers(false);
+      setShowRestaurant(false);
     } else {
       alert("Please Login");
       setShowLogin(true);
@@ -92,6 +104,8 @@ const showProductHandler = () => {
     setShowLogin(false);
     setShowWelcome(false);
     setShowAllProduct(false);
+    setShowUsers(false);
+    setShowRestaurant(false);
   } else {
     alert("Please Login First");
     setShowLogin(true);
@@ -100,6 +114,7 @@ const showProductHandler = () => {
     setShowProduct(false);
     setShowWelcome(false);
     setShowAllProduct(false);
+    setShowRestaurant(false);
   }
 };
 
@@ -112,6 +127,8 @@ const showProductHandler = () => {
     setShowLogin(false);
     setShowWelcome(true);
     setShowAllProduct(false);
+    setShowUsers(false);
+    setShowRestaurant(false);
   };
 
   // const showAllProductHandler = () => {
@@ -136,6 +153,8 @@ const showAllProductHandler = () => {
     setShowLogin(false);
     setShowWelcome(false);
     setShowAllProduct(true);
+    setShowUsers(false);
+    setShowRestaurant(false);
   } else {
     alert("Please Login First");
     setShowLogin(true);
@@ -144,8 +163,77 @@ const showAllProductHandler = () => {
     setShowProduct(false);
     setShowWelcome(false);
     setShowAllProduct(false);
+    setShowUsers(false);
   }
 };  
+
+  const showUserHandler = () => {
+    if (!showLogOut) {
+      alert("Please Login First");
+      setShowLogin(true);
+      setShowRegister(false);
+      setShowFirm(false);
+      setShowProduct(false);
+      setShowWelcome(false);
+      setShowAllProduct(false);
+      setShowUsers(false);
+      setShowRestaurant(false);
+      return;
+    }
+
+    setShowLogin(false);
+    setShowRegister(false);
+    setShowFirm(false);
+    setShowProduct(false);
+    setShowWelcome(false);
+    setShowAllProduct(false);
+    setShowUsers(true);
+    setShowRestaurant(false);
+  };
+
+  const showRestaurantHandler = () => {
+    if (!showLogOut) {
+      alert("Please Login First");
+      setShowLogin(true);
+      setShowRegister(false);
+      setShowFirm(false);
+      setShowProduct(false);
+      setShowWelcome(false);
+      setShowAllProduct(false);
+      setShowUsers(false);
+      setShowRestaurant(false);
+      return;
+    }
+
+    setShowLogin(false);
+    setShowRegister(false);
+    setShowFirm(false);
+    setShowProduct(false);
+    setShowWelcome(false);
+    setShowAllProduct(false);
+    setShowUsers(false);
+    setShowRestaurant(true);
+  };
+
+  const handleRestaurantDeleted = () => {
+    setShowFirmTitle(true);
+    setShowRestaurant(false);
+    setShowFirm(true);
+    setShowProduct(false);
+    setShowAllProduct(false);
+    setShowUsers(false);
+    setShowWelcome(false);
+  };
+
+  const handleFirmAdded = () => {
+    setShowFirmTitle(false);
+    setShowFirm(false);
+    setShowRestaurant(true);
+    setShowProduct(false);
+    setShowAllProduct(false);
+    setShowUsers(false);
+    setShowWelcome(false);
+  };
 
 
   return (
@@ -162,13 +250,23 @@ const showAllProductHandler = () => {
             showFirmHandler={showFirmHandler}
             showProductHandler={showProductHandler}
             showAllProductHandler={showAllProductHandler}
+            showUserHandler={showUserHandler}
+            showRestaurantHandler={showRestaurantHandler}
             showFirmTitle={showFirmTitle}
+            showLoggedIn={showLogOut}
           />
           {showLogin && <Login showWelcomeHandler={showWelcomeHandler} />}
           {showRegister && <Register showLoginHandler={showLoginHandler} />}
-          {showFirm && showLogOut && <Addfirm />}
+          {showFirm && showLogOut && <Addfirm onFirmAdded={handleFirmAdded} />}
           {showProduct && showLogOut && <AddProduct />}
           {showAllProduct && showLogOut && <AllProducts />}
+          {showUsers && showLogOut && <UserProfile />}
+          {showRestaurant && showLogOut && (
+            <RestaurantDetails
+              onRestaurantDeleted={handleRestaurantDeleted}
+              onAddFirm={showFirmHandler}
+            />
+          )}
           {showWelcome && <Welcome />}
           {/* <AddProduct /> */}
         </div>

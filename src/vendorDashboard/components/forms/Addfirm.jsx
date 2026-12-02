@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { API_URL } from "../../Data/ApiPath";
 
-const AddFirm = () => {
+const AddFirm = ({ onFirmAdded }) => {
   const [firmName, setFirmName] = useState("");
   const [area, setArea] = useState("");
   const [category, setCategory] = useState([]);
@@ -107,6 +107,7 @@ const AddFirm = () => {
       localStorage.setItem("firmId", String(firmId));
       localStorage.setItem("firmName", firmName);
       setFirmId(String(firmId));
+      onFirmAdded?.();
 
       alert(data.message || "Firm added successfully!");
 
@@ -287,7 +288,7 @@ const AddFirm = () => {
           <button type="submit">Submit</button>
         </div>
       </form>
-
+{/* 
       {firmId && (
         <form className="tableForm" onSubmit={handleFirmImageUpdate}>
           <h3>Replace Firm Image</h3>
@@ -306,7 +307,7 @@ const AddFirm = () => {
             <button type="submit">Update Image</button>
           </div>
         </form>
-      )}
+      )} */}
     </div>
   );
 };
